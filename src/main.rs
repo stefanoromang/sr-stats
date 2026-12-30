@@ -12,6 +12,7 @@ mod extip;
 mod modules;
 mod popup;
 mod prefs;
+mod screenshots;
 mod state;
 mod theme;
 
@@ -63,6 +64,17 @@ fn main() {
         Some("--selftest") => return selftest(),
         Some("--bench") => return bench(),
         Some("--version") => return println!("SR Stats {}", env!("CARGO_PKG_VERSION")),
+        Some("--screenshots") => {
+            let dir = std::env::args().nth(2).unwrap_or_else(|| "docs/screenshots".into());
+            let _mtm = MainThreadMarker::new().expect("main thread");
+            match screenshots::run(std::path::Path::new(&dir)) {
+                Ok(()) => return println!("Screenshots written to {dir}"),
+                Err(e) => {
+                    eprintln!("Screenshots failed: {e}");
+                    std::process::exit(1);
+                }
+            }
+        }
         _ => {}
     }
     let mtm = MainThreadMarker::new().expect("must start on the main thread");

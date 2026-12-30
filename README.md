@@ -11,6 +11,27 @@ SR Stats was inspired by [Stats](https://github.com/exelban/stats) and rebuilt f
 | Launch to figures in the menu bar | about 145 ms | |
 | App size | under 1 MB | |
 
+<p align="center"><img src="docs/screenshots/sr-menubar.png" width="302" alt="The SR Stats strip in the menu bar: CPU, GPU, RAM, SSD, network, battery and CPU temperature"></p>
+
+<p align="center">
+  <img src="docs/screenshots/sr-cpu.png" width="240" alt="CPU panel: total use, graph, every core grouped by type, busiest apps">
+  <img src="docs/screenshots/sr-ram.png" width="240" alt="Memory panel: memory in use, graph, breakdown, apps using the most">
+  <img src="docs/screenshots/sr-net.png" width="240" alt="Network panel: speeds, graph, addresses with copy buttons">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sr-disk.png" width="240" alt="Disk panel: space used, read and write graph, apps using the disk">
+  <img src="docs/screenshots/sr-sensors.png" width="240" alt="Sensors panel: CPU and GPU temperature, fans, system power">
+  <img src="docs/screenshots/sr-bat.png" width="240" alt="Battery panel: charge, power, health, cycles">
+</p>
+
+<p align="center"><sub>SR colors. The same panels in Dark and Light are in <a href="docs/screenshots">docs/screenshots</a>. Addresses and app names are examples.</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/dark-cpu.png" width="240" alt="CPU panel in the Dark theme">
+  <img src="docs/screenshots/light-cpu.png" width="240" alt="CPU panel in the Light theme">
+</p>
+
 ## What it shows
 
 One strip of small figures in the menu bar. Click a figure for its panel; click it again, press Escape or click anywhere else to close it.
@@ -68,6 +89,7 @@ SR Stats has no account, no analytics and no update check. It reads everything f
 - `core/` reads the figures, with no user interface: Mach for CPU and memory, IOKit for disk, GPU, battery and Bluetooth, one `sysctl` for all network interfaces, SystemConfiguration for router and DNS, the SMC (read-only) for temperatures, fans and power, and `libproc` for apps.
 - `src/` is the app, built on AppKit through [objc2](https://github.com/madsmtm/objc2).
 - `sr-stats --selftest` prints one reading of every figure. `sr-stats --bench` times each reader.
+- `sr-stats --screenshots docs/screenshots` renders the strip and every panel in every theme from live readings, straight to PNG.
 - `tools/clicktest.sh` checks how panels open and close; `tools/uitest.sh` opens every panel in every color theme and saves screenshots to `shots/`. Both post mouse clicks, so the terminal needs Accessibility permission.
 - `SPEC.md` describes what SR Stats does and the limits it must stay within.
 
