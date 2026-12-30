@@ -1,0 +1,29 @@
+[package]
+name = "sr-stats"
+version = "1.0.0"
+edition = "2024"
+description = "SR Stats: a lightweight macOS menu-bar system monitor in Rust"
+license = "MIT"
+repository = "https://github.com/stefanoromang/sr-stats"
+publish = false
+
+[workspace]
+members = [".", "core"]
+
+[dependencies]
+srstats-core = { path = "core" }
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+block2 = "0.6"
+libc = "0.2"
+objc2-core-graphics = "0.3"
+objc2-quartz-core = "0.3"
+objc2-user-notifications = { version = "0.3", features = ["UNUserNotificationCenter", "UNNotificationRequest", "UNNotificationContent", "UNNotificationTrigger", "UNNotificationSound", "UNNotificationSettings", "block2"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

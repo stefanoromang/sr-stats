@@ -1,0 +1,10 @@
+[package]
+name = "srstats-core"
+version = "1.0.0"
+edition = "2024"
+description = "Metric readers for SR Stats (CPU, GPU, memory, disk, network, battery, sensors, Bluetooth, processes). No UI."
+publish = false
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
